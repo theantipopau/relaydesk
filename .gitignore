@@ -1,0 +1,11 @@
+node_modules
+pnpm-lock.yaml
+.env
+.env.*
+dist
+build
+coverage
+.DS_Store
+.vscode/*.code-workspace
+apps/desktop/src-tauri/target
+services/broker/target

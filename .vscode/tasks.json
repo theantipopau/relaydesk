@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RelayDesk: web dev",
+      "type": "shell",
+      "command": "pnpm dev:web"
+    },
+    {
+      "label": "RelayDesk: desktop dev",
+      "type": "shell",
+      "command": "pnpm dev:desktop"
+    },
+    {
+      "label": "RelayDesk: broker",
+      "type": "shell",
+      "command": "cargo run",
+      "options": {
+        "cwd": "${workspaceFolder}/services/broker"
+      }
+    }
+  ]
+}

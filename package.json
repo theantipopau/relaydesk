@@ -1,0 +1,26 @@
+{
+  "name": "relaydesk",
+  "private": true,
+  "version": "0.11.0",
+  "packageManager": "pnpm@10.6.2",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @relaydesk/shared --filter @relaydesk/ui --filter @relaydesk/web --filter @relaydesk/desktop dev",
+    "dev:web": "pnpm --filter @relaydesk/web dev",
+    "dev:desktop": "pnpm --filter @relaydesk/desktop tauri dev",
+    "dev:broker": "cargo run --manifest-path services/broker/Cargo.toml",
+    "build:desktop": "pnpm --filter @relaydesk/desktop tauri build",
+    "build:desktop:cmd": "pnpm.cmd --filter @relaydesk/desktop tauri build",
+    "build:desktop:check": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/check-windows-prereqs.ps1",
+    "version:show": "node -e \"console.log(require('./package.json').version)\"",
+    "version:bump": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/bump-version.ps1",
+    "qa:churn": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/qa-session-churn.ps1",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  }
+}
